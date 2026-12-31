@@ -1,0 +1,10 @@
+include LICENSE README.md CODE_OF_CONDUCT.md THIRD_PARTY_NOTICES.md
+graft assets
+graft packaging
+graft scripts
+graft website
+include swift/ScreenshotIntelligence/Package.swift swift/ScreenshotIntelligence/README.md
+graft swift/ScreenshotIntelligence/Scripts
+graft swift/ScreenshotIntelligence/Sources
+graft swift/ScreenshotIntelligence/Packaging
+global-exclude *.py[cod] .DS_Store

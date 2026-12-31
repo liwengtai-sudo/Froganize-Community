@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="dropnest-token" content="__DROPNEST_TOKEN__">
+    <meta
+      name="description"
+      content="Review desktop items locally and archive only what you choose."
+    >
+    <title>Froganize · Desktop organizer</title>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="ambient ambient-yellow"></div>
+    <div class="ambient ambient-blue"></div>
+
+    <header class="topbar page-width">
+      <a class="brand" href="/" aria-label="Froganize home">
+        <span class="brand-avatar" aria-hidden="true">
+          <img src="/froganize-mascot.png" alt="">
+        </span>
+        <span class="brand-copy">
+          <strong>Froganize</strong>
+          <small>Desktop organizer</small>
+        </span>
+      </a>
+      <div class="health-pill" id="health-pill" data-state="loading">
+        <span class="health-dot" aria-hidden="true"></span>
+        <span id="health-label">Connecting to local service</span>
+      </div>
+    </header>
+
+    <main class="page-width">
+      <section class="hero">
+        <div class="hero-copy-block">
+          <p class="eyebrow">Your desktop organizer</p>
+          <h1>A place for every file,<br><span>one month at a time.</span></h1>
+          <p class="hero-copy">
+            Froganize reviews the top level of your desktop. Items unchanged for more than seven days
+            are suggested for archiving. Nothing moves until you choose.
+          </p>
+          <div class="hero-actions">
+            <button class="button button-primary" id="assess" type="button">
+              Review Desktop
+            </button>
+            <button class="button button-secondary" id="open-desktop" type="button">
+              Open Desktop
+            </button>
+            <button class="button button-secondary" id="open-timeline" type="button">
+              Open Timeline
+            </button>
+          </div>
+          <div class="safety-notes" aria-label="Safety rules">
+            <span><i aria-hidden="true">✓</i> Top-level items only</span>
+            <span><i aria-hidden="true">✓</i> Confirm before moving</span>
+            <span><i aria-hidden="true">✓</i> Undo the latest batch</span>
+          </div>
+        </div>
+
+        <div class="mascot-stage" aria-label="Froganize mascot">
+          <span class="mascot-orbit orbit-one" aria-hidden="true"></span>
+          <span class="mascot-orbit orbit-two" aria-hidden="true"></span>
+          <div class="mascot-message">
+            <span aria-hidden="true"></span>
+            <p>You choose what moves.<br>I keep it in order.</p>
+          </div>
+          <img
+            class="hero-mascot"
+            src="/froganize-mascot.png"
+            alt="A yellow frog holding a folder"
+          >
+        </div>
+      </section>
+
+      <section class="scope-card" aria-label="Current scope">
+        <div class="scope-heading">
+          <span class="scope-icon" aria-hidden="true">⌂</span>
+          <div>
+            <p class="card-kicker">Organization scope</p>
+            <strong>Desktop → Timeline</strong>
+          </div>
+        </div>
+        <div class="scope-location">
+          <span class="scope-label">From</span>
+          <strong class="scope-path" id="desktop-path">Loading…</strong>
+        </div>
+        <span class="scope-arrow" aria-hidden="true">→</span>
+        <div class="scope-location">
+          <span class="scope-label">Destination</span>
+          <strong class="scope-path" id="timeline-path">Loading…</strong>
+        </div>
+        <details class="scope-diagnostics">
+          <summary>Diagnostics</summary>
+          <div class="scope-health">
+            <span>Configuration <strong id="config-health">—</strong></span>
+            <span>History <strong id="history-health">—</strong></span>
+          </div>
+        </details>
+      </section>
+
+      <section class="overview" aria-label="Desktop summary">
+        <article class="metric-card recent">
+          <div class="metric-topline">
+            <span class="metric-index">01</span>
+            <span class="metric-state" aria-hidden="true"></span>
+          </div>
+          <strong class="metric-value" id="metric-recent">—</strong>
+          <span class="metric-label">Keep on Desktop</span>
+          <span class="metric-note">Modified in the past week</span>
+        </article>
+        <article class="metric-card archive">
+          <div class="metric-topline">
+            <span class="metric-index">02</span>
+            <span class="metric-state" aria-hidden="true"></span>
+          </div>
+          <strong class="metric-value" id="metric-archive">—</strong>
+          <span class="metric-label">Suggested for archiving</span>
+          <span class="metric-note">Unchanged for over a week</span>
+        </article>
+        <article class="metric-card unsafe">
+          <div class="metric-topline">
+            <span class="metric-index">03</span>
+            <span class="metric-state" aria-hidden="true"></span>
+          </div>
+          <strong class="metric-value" id="metric-unsafe">—</strong>
+          <span class="metric-label">Leave in place</span>
+          <span class="metric-note">Skipped for safety</span>
+        </article>
+      </section>
+
+      <section class="assessment-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Top-level desktop items</p>
+            <h2>Choose items to archive</h2>
+          </div>
+          <p class="assessment-time" id="assessment-time">Reviewing…</p>
+        </div>
+
+        <div class="loading-state" id="loading-state">
+          <img src="/froganize-mascot.png" alt="" aria-hidden="true">
+          <div>
+            <strong>Checking Desktop</strong>
+            <p>Only names and timestamps are read, not file contents.</p>
+          </div>
+          <span class="spinner" aria-hidden="true"></span>
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <img src="/froganize-mascot.png" alt="" aria-hidden="true">
+          <div>
+            <strong>Your desktop is clear</strong>
+            <p>No top-level files or folders to review.</p>
+          </div>
+        </div>
+
+        <div class="groups" id="groups" hidden>
+          <section class="group-card" data-group="recent">
+            <header class="group-heading">
+              <div>
+                <span class="group-badge recent">01</span>
+                <div>
+                  <h3>Keep on Desktop</h3>
+                  <p>Recently modified; select manually if you wish to archive.</p>
+                </div>
+              </div>
+              <button class="text-button group-select" type="button" data-group="recent">
+                Select group
+              </button>
+            </header>
+            <div class="item-list" id="group-recent"></div>
+          </section>
+
+          <section class="group-card recommended" data-group="archive">
+            <header class="group-heading">
+              <div>
+                <span class="group-badge archive">02</span>
+                <div>
+                  <h3>Suggested for archiving</h3>
+                  <p>Unchanged for over seven days. Select only what you want to move.</p>
+                </div>
+              </div>
+              <button class="text-button group-select" type="button" data-group="archive">
+                Select group
+              </button>
+            </header>
+            <div class="item-list" id="group-archive"></div>
+          </section>
+
+          <section class="group-card unsafe-group" data-group="unsafe">
+            <header class="group-heading">
+              <div>
+                <span class="group-badge unsafe">03</span>
+                <div>
+                  <h3>Leave in place</h3>
+                  <p>These items cannot be selected; see the reason beside each one.</p>
+                </div>
+              </div>
+            </header>
+            <div class="item-list" id="group-unsafe"></div>
+          </section>
+
+          <details class="more-tools" id="more-tools">
+            <summary>
+              <span>
+                <strong>More tools</strong>
+                <small>Review temporary files</small>
+              </span>
+              <span class="tool-count"><span id="cleanup-count">0</span> items</span>
+            </summary>
+            <section class="group-card cleanup-group" data-group="cleanup">
+              <header class="group-heading">
+                <div>
+                  <span class="group-badge cleanup">⌁</span>
+                  <div>
+                    <h3>Move to Trash</h3>
+                    <p>Only recognized temporary items; never selected automatically or permanently deleted.</p>
+                  </div>
+                </div>
+                <button class="text-button group-select" type="button" data-group="cleanup">
+                  Select group
+                </button>
+              </header>
+              <div class="item-list" id="group-cleanup"></div>
+              <div class="cleanup-tool-actions">
+                <button class="button button-trash" id="trash-selected" type="button" disabled>
+                  Move selected temporary files to Trash
+                </button>
+              </div>
+            </section>
+          </details>
+        </div>
+      </section>
+
+      <section class="activity-panel" id="activity-panel" hidden>
+        <div>
+          <p class="panel-kicker">Recent activity</p>
+          <h2 id="activity-title">—</h2>
+        </div>
+        <div class="activity-lines" id="activity-lines"></div>
+      </section>
+
+      <section class="problem-panel" id="problem-panel" hidden>
+        <h2>Workspace needs attention</h2>
+        <ul id="problem-list"></ul>
+      </section>
+    </main>
+
+    <footer class="page-width footer">
+      <span>Froganize</span>
+      <p>Desktop organization runs entirely on this Mac.</p>
+    </footer>
+
+    <div class="action-dock" id="action-dock">
+      <div class="dock-selection">
+        <span class="selection-icon" aria-hidden="true">✓</span>
+        <div>
+          <span class="selection-label">Selected for archiving</span>
+          <strong><span id="selection-count">0</span> items</strong>
+        </div>
+      </div>
+      <div class="dock-actions">
+        <button class="button button-quiet" id="clear-selection" type="button">
+          Clear selection
+        </button>
+        <button class="button button-danger-soft" id="undo" type="button">
+          Undo latest batch
+        </button>
+        <button class="button button-primary" id="archive-selected" type="button" disabled>
+          Archive selected
+        </button>
+      </div>
+    </div>
+
+    <dialog class="confirm-dialog" id="confirm-dialog">
+      <form method="dialog">
+        <div class="dialog-brand">
+          <img src="/froganize-mascot.png" alt="" aria-hidden="true">
+          <p class="dialog-kicker">Confirm action</p>
+        </div>
+        <h2 id="dialog-title">Archive selected items?</h2>
+        <p id="dialog-message"></p>
+        <div class="dialog-list" id="dialog-list"></div>
+        <div class="dialog-actions">
+          <button class="button button-quiet" value="cancel">Back to review</button>
+          <button
+            class="button button-primary"
+            id="dialog-confirm"
+            value="confirm"
+          >
+            Confirm archive
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
