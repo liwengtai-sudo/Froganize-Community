@@ -2,6 +2,10 @@
 
 A small desktop companion that puts loose files into a monthly timeline. Preview what will move, tidy up, and undo the last batch. No Froganize account, subscription, or hosted gateway is needed.
 
+Created by [Wengtai Li](https://github.com/liwengtai-sudo). Meet [Froggie](https://www.froganize.com/#frog-story), the little frog with a folder-shaped wand.
+
+[Feedback and issues](https://github.com/liwengtai-sudo/Froganize-Community/issues) · [Code license](LICENSE) · [Froggie and brand use](BRAND.md)
+
 ## Try it with a sample file
 
 Install Python 3.11 or later. From the root of this source checkout on macOS:

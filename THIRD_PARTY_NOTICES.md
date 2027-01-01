@@ -1,8 +1,15 @@
 # Third-party notices
 
-Froganize's own source code, documentation, and project-created brand assets
-are released under the repository's [MIT License](LICENSE), unless a file says
-otherwise.
+Froganize was created by Wengtai Li. Its code, language packs and technical
+documentation are released under the [MIT License](LICENSE). Existing MIT
+permissions for previously released artwork and stories remain in place.
+See [Froggie and brand use](BRAND.md) for the scope of those permissions,
+new creative work and use of the project's name.
+
+The Grand Teton photograph in the website demo is by Cecil W. Stoughton,
+National Park Service History Collection. The [NPS record](https://npgallery.nps.gov/AssetDetail/5979692e6b6141659672f9d811093aed)
+identifies it as public domain in the United States and does not determine
+its status elsewhere. It is not relicensed under the project license.
 
 The source installation can use the following separately distributed Python
 packages. They are not relicensed by Froganize:
