@@ -26,6 +26,8 @@ The CLI works on direct children of the workspace Inbox. It does not reorganize 
 
 ## Desktop interface
 
+The community app uses English for its organizer, calendar, undo history and optional screenshot naming controls. You do not need to change your system language. Existing file and folder names are preserved, and the screenshot detector still recognizes localized macOS screenshot filenames. Permission prompts displayed by the operating system may use your system language.
+
 Install `python -m pip install '.[gui]'` in the same environment. On macOS, run `python -m dropnest.macos_app` for the local organizer. On Windows, activate the virtual environment with `.venv\Scripts\activate`, then try `python -m dropnest.windows_app --demo` for the experimental local organizer. Windows does not include the screenshot agent.
 
 ## Optional screenshot naming (macOS)

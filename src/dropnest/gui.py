@@ -19,6 +19,7 @@ from typing import Any, Protocol
 from PySide6.QtCore import (
     QByteArray,
     QObject,
+    QLocale,
     QPoint,
     QPointF,
     QRectF,
@@ -1121,7 +1122,7 @@ class FroganizeWindow(QMainWindow):
         if not hasattr(self, "history_day_buttons"):
             return
         self.history_month_label.setText(
-            f"{self._history_month:%B %Y}"
+            QLocale("en_US").toString(self._history_month, "MMMM yyyy")
         )
         batches_by_day: dict[date, tuple[HistoryBatch, ...]] = {}
         if self._history_calendar is not None:
@@ -1175,7 +1176,7 @@ class FroganizeWindow(QMainWindow):
         layout.setContentsMargins(2, 2, 6, 2)
         layout.setSpacing(10)
         title = QLabel(
-            f"{selected:%B %d, %Y}",
+            QLocale("en_US").toString(selected, "MMMM d, yyyy"),
             objectName="groupTitle",
         )
         layout.addWidget(title)
@@ -2172,6 +2173,7 @@ def run_gui(
     environment: Mapping[str, str] | None = None,
 ) -> int:
     """Run Froganize as a native Qt application and return its exit code."""
+    QLocale.setDefault(QLocale("en_US"))
     qt = QApplication.instance()
     owns_application = qt is None
     if qt is None:

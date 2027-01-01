@@ -4,7 +4,9 @@ set -eu
 
 SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 PROJECT_ROOT="$(CDPATH= cd -- "${SCRIPT_DIR}/.." && pwd)"
-PYINSTALLER="${PROJECT_ROOT}/.venv/bin/pyinstaller"
+TOOL_ENV="${FROGANIZE_BUILD_VENV:-${PROJECT_ROOT}/.venv}"
+PYINSTALLER="${TOOL_ENV}/bin/pyinstaller"
+export PYTHONPATH="${PROJECT_ROOT}/src"
 SPEC_FILE="${PROJECT_ROOT}/packaging/Froganize.spec"
 BUILD_ROOT="${PROJECT_ROOT}/build/macos"
 DIST_ROOT="${FROGANIZE_MACOS_DIST_ROOT:-${PROJECT_ROOT}/dist/macos}"
@@ -58,7 +60,7 @@ if [[ ! -x "${PYINSTALLER}" ]]; then
   exit 1
 fi
 
-if ! "${PROJECT_ROOT}/.venv/bin/python" -c 'import PySide6' 2>/dev/null; then
+if ! "${TOOL_ENV}/bin/python" -c 'import PySide6' 2>/dev/null; then
   /usr/bin/printf 'Error: the PySide6 GUI runtime is missing. Run:\n' >&2
   /usr/bin/printf '  .venv/bin/python -m pip install -e '\''.[packaging]'\''\n' >&2
   exit 1
@@ -104,7 +106,7 @@ if [[ -n "${LOCAL_IDENTITY}" ]]; then
 fi
 
 /usr/bin/codesign --verify --deep --strict --verbose=2 "${APP_PATH}"
-"${PROJECT_ROOT}/.venv/bin/python" \
+"${TOOL_ENV}/bin/python" \
   "${PROJECT_ROOT}/scripts/smoke_macos_bundle.py" \
   "${APP_PATH}"
 

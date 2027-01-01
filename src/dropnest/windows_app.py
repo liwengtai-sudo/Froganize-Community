@@ -27,6 +27,8 @@ DEMO_MARKER = ".froganize-synthetic-demo-v1"
 def configure_fonts(qt) -> None:
     """Use the native Windows UI font."""
     from PySide6.QtGui import QFont
+    from PySide6.QtCore import QLocale
+    QLocale.setDefault(QLocale("en_US"))
     qt.setFont(QFont("Segoe UI", 10))
 
 

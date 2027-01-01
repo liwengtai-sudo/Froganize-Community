@@ -58,6 +58,8 @@ app = BUNDLE(
     bundle_identifier="app.froganize.Froganize",
     version=VERSION,
     info_plist={
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleLocalizations": ["en"],
         "CFBundleDisplayName": "Froganize",
         "CFBundleName": "Froganize",
         "NSHighResolutionCapable": True,

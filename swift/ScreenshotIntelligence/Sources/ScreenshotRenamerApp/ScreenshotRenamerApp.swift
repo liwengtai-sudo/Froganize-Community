@@ -15,12 +15,14 @@ struct ScreenshotRenamerApp: App {
     var body: some Scene {
         MenuBarExtra("Froganize · Screenshot naming", systemImage: model.isWorking ? "sparkles" : "text.viewfinder") {
             MenuContentView(model: model)
+                .environment(\.locale, Locale(identifier: "en_US"))
                 .task { model.startIfNeeded() }
         }
         .menuBarExtraStyle(.menu)
 
         Settings {
             SettingsView(model: model)
+                .environment(\.locale, Locale(identifier: "en_US"))
                 .task { model.startIfNeeded() }
         }
     }

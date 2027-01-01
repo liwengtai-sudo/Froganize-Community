@@ -26,6 +26,8 @@ app = BUNDLE(
     coll, name="FroganizeFileOps.app", bundle_identifier="app.froganize.Froganize.FileOps",
     version=VERSION,
     info_plist={
+        "CFBundleDevelopmentRegion": "en",
+        "CFBundleLocalizations": ["en"],
         "CFBundleDisplayName": "Froganize File Operations",
         "LSBackgroundOnly": True,
         "LSMinimumSystemVersion": "15.0",
